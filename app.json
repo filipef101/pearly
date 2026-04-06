@@ -1,39 +1,48 @@
 {
-  "expo": {
-    "name": "Bare",
-    "slug": "bare-expo",
-    "version": "1.0.0",
-    "newArchEnabled": true,
-    "orientation": "portrait",
-    "scheme": "to.holepunch.bare.expo",
-    "icon": "./assets/images/icon.png",
-    "userInterfaceStyle": "automatic",
-    "splash": {
-      "image": "./assets/images/splash.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
-    },
-    "ios": {
-      "supportsTablet": true,
-      "bundleIdentifier": "to.holepunch.bare.expo"
-    },
-    "android": {
-      "adaptiveIcon": {
-        "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
-      },
-      "package": "to.holepunch.bare.expo"
-    },
-    "plugins": [
-      ["expo-router"],
-      [
-        "expo-build-properties",
-        {
-          "android": {
-            "minSdkVersion": 29
-          }
-        }
-      ]
-    ]
-  }
+	"expo": {
+		"name": "Pearly",
+		"slug": "pearly-expo",
+		"version": "1.0.1",
+		"newArchEnabled": true,
+		"orientation": "portrait",
+		"scheme": "me.filas.pearly.expo",
+		"icon": "./assets/images/icon.png",
+		"userInterfaceStyle": "automatic",
+		"ios": {
+			"supportsTablet": true,
+			"bundleIdentifier": "me.filas.pearly.expo",
+			"infoPlist": {
+				"ITSAppUsesNonExemptEncryption": false
+			}
+		},
+		"android": {
+			"icon": "./assets/images/icon.png",
+			"package": "me.filas.pearly.expo"
+		},
+		"plugins": [
+			[
+				"expo-splash-screen",
+				{
+					"backgroundColor": "#26282F",
+					"image": "./assets/images/icon.png",
+					"imageWidth": 200
+				}
+			],
+			["expo-router"],
+			[
+				"expo-build-properties",
+				{
+					"android": {
+						"minSdkVersion": 29
+					}
+				}
+			]
+		],
+		"extra": {
+			"router": {},
+			"eas": {
+				"projectId": "de72bfc3-68dc-4a99-81ce-e5939e12e0b7"
+			}
+		}
+	}
 }
