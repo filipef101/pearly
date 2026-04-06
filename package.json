@@ -1,43 +1,63 @@
 {
-  "private": true,
-  "name": "bare-expo",
-  "description": "Example of embedding Bare in an Expo application",
-  "main": "expo-router/entry",
-  "scripts": {
-    "start": "expo start",
-    "android": "expo run:android",
-    "ios": "expo run:ios"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/holepunchto/bare-expo.git"
-  },
-  "author": "Holepunch",
-  "license": "Apache-2.0",
-  "bugs": {
-    "url": "https://github.com/holepunchto/bare-expo/issues"
-  },
-  "homepage": "https://github.com/holepunchto/bare-expo#readme",
-  "dependencies": {
-    "b4a": "^1.6.7",
-    "expo": "^55.0.6",
-    "expo-build-properties": "~55.0.9",
-    "expo-constants": "~55.0.7",
-    "expo-linking": "~55.0.7",
-    "expo-router": "~55.0.5",
-    "expo-system-ui": "~55.0.9",
-    "react": "19.2.0",
-    "react-dom": "19.2.0",
-    "react-native": "0.83.2",
-    "react-native-b4a": "^0.0.4",
-    "react-native-bare-kit": "^0.13.0",
-    "react-native-safe-area-context": "~5.6.0",
-    "react-native-screens": "~4.23.0"
-  },
-  "devDependencies": {
-    "@types/react": "~19.2.10",
-    "prettier": "^3.3.3",
-    "prettier-config-holepunch": "^2.0.0",
-    "typescript": "^5.3.3"
-  }
+	"private": true,
+	"name": "pearly",
+	"description": "Secure peer-to-peer vault powered by Autopass",
+	"main": "expo-router/entry",
+	"scripts": {
+		"start": "expo start",
+		"android": "expo run:android",
+		"android:release": "expo run:android --variant release",
+		"ios": "expo run:ios",
+		"ios:release": "expo run:ios --configuration Release",
+		"bundle": "bare-pack --host ios-arm64 --host ios-arm64-simulator --host ios-x64-simulator --host android-arm64 --host android-x64 --linked --out app/app.bundle.mjs backend/backend.mjs",
+		"bundle:sim": "bare-pack --host ios-arm64-simulator --linked --out app/app.bundle.mjs backend/backend.mjs",
+		"lint": "biome check .",
+		"lint:fix": "biome check --write .",
+		"format": "biome format --write .",
+		"typecheck": "tsc --noEmit"
+	},
+	"author": "filipef101",
+	"license": "PolyForm-Noncommercial-1.0.0",
+	"dependencies": {
+		"@react-native-clipboard/clipboard": "^1.16.3",
+		"@react-navigation/drawer": "^7.9.8",
+		"@reduxjs/toolkit": "^2.11.2",
+		"@shopify/react-native-skia": "2.4.18",
+		"autopass": "^3.4.0",
+		"b4a": "^1.8.0",
+		"bare-fs": "^4.5.6",
+		"bare-rpc": "^1.2.0",
+		"corestore": "^7.9.2",
+		"expo": "^55.0.6",
+		"expo-build-properties": "~55.0.9",
+		"expo-constants": "~55.0.7",
+		"expo-document-picker": "~55.0.9",
+		"expo-file-system": "~55.0.12",
+		"expo-haptics": "~55.0.9",
+		"expo-linking": "~55.0.7",
+		"expo-router": "~55.0.5",
+		"expo-splash-screen": "~55.0.15",
+		"expo-status-bar": "^55.0.5",
+		"expo-system-ui": "~55.0.9",
+		"graceful-goodbye": "^1.3.3",
+		"react": "19.2.0",
+		"react-dom": "19.2.0",
+		"react-native": "0.83.2",
+		"react-native-b4a": "^0.0.4",
+		"react-native-bare-kit": "^0.13.0",
+		"react-native-gesture-handler": "~2.30.0",
+		"react-native-keyboard-aware-scroll-view": "^0.9.5",
+		"react-native-reanimated": "4.2.1",
+		"react-native-safe-area-context": "~5.6.0",
+		"react-native-screens": "~4.23.0",
+		"react-native-worklets": "^0.7.4",
+		"react-redux": "^9.2.0"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.4.10",
+		"@types/b4a": "^1.6.5",
+		"@types/react": "~19.2.10",
+		"bare-pack": "^2.0.1",
+		"typescript": "^5.3.3"
+	}
 }

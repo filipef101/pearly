@@ -1,0 +1,8 @@
+{
+	"recommendations": [
+		"biomejs.biome",
+		"yoavbls.pretty-ts-errors",
+		"blazejkustra.react-compiler-marker",
+		"typescriptteam.native-preview"
+	]
+}

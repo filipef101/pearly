@@ -1,28 +1,32 @@
-import { useState, useEffect } from 'react'
-import { Text } from 'react-native'
-import { Worklet } from 'react-native-bare-kit'
-import b4a from 'b4a'
+import { Redirect } from 'expo-router'
+import { useEffect } from 'react'
+import { StyleSheet, View } from 'react-native'
+import { SetupScreen } from '@/components/SetupScreen'
+import { useTheme } from '@/lib/theme'
+import { useAppSelector } from '@/store'
+import * as vaultService from '@/store/vaultService'
 
-export default function () {
-  const [response, setResponse] = useState<string | null>(null)
+export default function Index() {
+	const { colors } = useTheme()
+	const { status, vaults } = useAppSelector((state) => state.vault)
 
-  useEffect(() => {
-    const worklet = new Worklet()
+	useEffect(() => {
+		vaultService.startBackend()
+	}, [])
 
-    const source = `
-    const { IPC } = BareKit
+	if (status === 'ready' && vaults.length > 0) {
+		return <Redirect href="/vault" />
+	}
 
-    IPC.on('data', (data) => console.log(data.toString()))
-    IPC.write(Buffer.from('Hello from Bare!'))
-    `
-
-    worklet.start('/app.js', source)
-
-    const { IPC } = worklet
-
-    IPC.on('data', (data: Uint8Array) => setResponse(b4a.toString(data)))
-    IPC.write(b4a.from('Hello from React Native!'))
-  }, [])
-
-  return <Text>{response}</Text>
+	return (
+		<View style={[styles.container, { backgroundColor: colors.background }]}>
+			<SetupScreen />
+		</View>
+	)
 }
+
+const styles = StyleSheet.create({
+	container: {
+		flex: 1,
+	},
+})

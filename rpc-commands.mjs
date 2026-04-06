@@ -1,0 +1,20 @@
+export const CMD_ADD = 1
+export const CMD_REMOVE = 2
+export const CMD_LIST = 3
+export const CMD_CREATE_INVITE = 4
+export const CMD_CREATE_VAULT = 5
+export const CMD_JOIN_VAULT = 6
+export const CMD_GET_STATUS = 7
+export const CMD_SET_DISPLAY_NAME = 8
+export const CMD_LEAVE_VAULT = 9
+export const CMD_DELETE_INVITE = 20
+export const CMD_REMOVE_WRITER = 21
+export const CMD_SUSPEND = 22
+export const CMD_RESUME = 23
+
+export const CMD_READY = 10
+export const CMD_ENTRIES = 11
+export const CMD_INVITE = 12
+export const CMD_ERROR = 13
+export const CMD_VAULT_CREATED = 14
+export const CMD_STATUS = 15
